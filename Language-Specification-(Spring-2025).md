@@ -99,4 +99,9 @@ In addition to the primitives from previous assignments (`+`, `×`, `~=`), here 
 
 - A `chk=` primitive, mapped to [check-equal?](https://docs.racket-lang.org/rackunit/api.html#%28def._%28%28lib._rackunit%2Fmain..rkt%29._check-equal~3f%29%29) from `rackunit` is available. 
 - in addition there's `chk`, which is mapped to `check-true` and `chknot` which is analogous to `check-false`
-
+- The language includes some error predicates to further help with testing
+  - `UNDEF-ERR?`
+  - `NOT-FN-ERR?`
+  - `ARITY-ERR?`
+  - `CIRCULAR-ERR?`
+  - `NaN?`
