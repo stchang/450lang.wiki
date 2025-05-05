@@ -29,13 +29,23 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
 
 ### Semantics
 
-When run, `450lang` programs produce `Result`s, many of which are Racket values
+When run, `450lang` programs produce `Result`s, many of which are borrowed from Racket.
 
 - A **`Result`** is one of:
   - (Racket) `Number`
   - (Racket) `String`
   - (Racket) `Boolean`
   - (Racket) `List`
-  - NaN
-  - FnResult
+  - `NaN`
+  - A `FnResult` is one of:
+    - Racket function
+    - `(lm-result List<Symbol> AST Env)`
   - ErrorResult
+    - `UNDEF-ERR`
+      - An "undefined" error should occur when trying to use an undefined variable.
+    - `NOT-FN-ERR`
+      - A "not fn" error should occur if attempting to call a non-function.
+    - `ARITY-ERR`
+      - An "arity" error should occur if attempting to call a function with the wrong number of arguments. Note that many functions in the initial environment are "variable arity", which means they accept any number of arguments, and thus should not generate this error. But user-defined `lm` functions must be given the exact number of requirement arguments when called.
+    - `CIRCULAR-ERR`
+      - A "circular" error occurs when using `bind/rec` incorrectly (e.g., without a base case).
