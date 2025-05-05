@@ -35,7 +35,8 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
     - accepts any number of arguments
   - `` (cons Expr List<Expr)``
     - a function call, where the function may either be a "built-in" Racket function, or a user-defined `lm` "lambda"
-  - This `Expression` is analogous to `Program` in previous assignments, when we did not have "top-level" definitions
+
+The `Expression` data definition is analogous to `Program` in previous assignments, when we did not have "top-level" definitions
 
 ### Semantics
 
