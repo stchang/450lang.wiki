@@ -5,7 +5,7 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
 ### Syntax
 
 - A **`Program`** is a `List<TopLevel>`
-  - Represents what the programmer writes, which can be either an Expression, or a version of `bind/rec` that only defines a variable (no body)
+  - Represents what the programmer writes, which can be either an `Expression`, or a (variant of) `bind/rec` that only defines a variable (no body)
 - A `TopLevel` is either a:
   - `` `(bind/rec ,Var ,Expr)``
   - ` Expr`
