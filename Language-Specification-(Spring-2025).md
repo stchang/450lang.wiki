@@ -18,7 +18,7 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
     - `'FALSE!`
     - `mt`
       - Represents the empty list
-  - ` Variable`
+  - ` Variable` (`Var`), which is a `Symbol`
   - `` `(bind [,Var ,Expr] ,Expr)``
   - `` `(bind/rec [,Var ,Expr] ,Expr)``
   - `` `(lm ,List<Var> ,Expr)``
