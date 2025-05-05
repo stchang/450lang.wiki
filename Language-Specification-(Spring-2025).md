@@ -41,7 +41,7 @@ The `Expression` data definition is analogous to `Program` in previous assignmen
 ### Semantics
 
 `450lang` semantics borrows ideas from many other programming languages. 
-- "arithmetic" operations like "plus", "times", and others follows JS coercion semantics (according to `repljs.com`) and the behavior differs depending on the type(s) of the input(s).
+- "arithmetic" operations like "plus", "times", and others follows JS coercion semantics (according to `repljs.com`) and the behavior differs depending on the type(s) of the input(s). They may also produce `NaN` with some types of inputs.
 - The `iffy` conditional test follows JavaScript "truthy" and "falsy" semantics.
 - The `~=` equality operator follows JS "loose" equality
 - `lm` behaves like Racket's `lambda`
