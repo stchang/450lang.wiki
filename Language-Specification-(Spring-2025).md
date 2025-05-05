@@ -77,8 +77,8 @@ Note that an environment is a runtime data structure that contains in-scope bind
 
 - An `Environment` (`Env`) is a `List<(list Var EnvVal)>`
 - An `EnvVal` is either:
-    - Result
-    - Box<Result>
+    - `Result`
+    - `Box<Result>`
     - The second case is needed by `bind/rec` to define recursive functions.
 
 #### Initial Environment
