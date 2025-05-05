@@ -4,7 +4,7 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
 
 ### Syntax
 
-The input syntax is s-expression data and is presented here as such, but the language allows programmers to write it without the leading "quote".
+The input syntax is s-expression data and is presented here as such, but the language allows programmers to write code without the leading "quote".
 
 - A **`Program`** is a `List<TopLevelForm>`
   - Represents what the programmer writes, which can be either an `Expression`, or a (variant of) `bind/rec` that associates a variable with an `Expression`. This top-level `bind/rec` does not have a "body"; instead the introduced variable has global scope analogous to Racket's `define`.
