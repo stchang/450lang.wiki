@@ -29,6 +29,10 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
 
 ### Semantics
 
+`450lang` semantics borrows ideas from many other programming languages. In particular, "arithmetic" operation behavior differs depending on the type of the input. Specifically, "plus", "times", and others follows JS coercion semantics according to `repljs.com`.
+
+#### Results
+
 When run, `450lang` programs produce `Result`s, many of which are borrowed from Racket.
 
 - A **`Result`** is one of:
@@ -49,3 +53,28 @@ When run, `450lang` programs produce `Result`s, many of which are borrowed from 
       - An "arity" error should occur if attempting to call a function with the wrong number of arguments. Note that many functions in the initial environment are "variable arity", which means they accept any number of arguments, and thus should not generate this error. But user-defined `lm` functions must be given the exact number of requirement arguments when called.
     - `CIRCULAR-ERR`
       - A "circular" error occurs when using `bind/rec` incorrectly (e.g., without a base case).
+
+Note that an environment is a runtime data structure that contains in-scope bindings. Formally,
+
+- An `Environment` (`Env`) is a `List<EnvVal>`
+- An `EnvVal` is either:
+    - Result
+    - Box<Result>
+    - The second case is needed by `bind/rec` to define recursive functions.
+
+#### Initial Environment
+
+A programming language with no "built in" functions, i.e., an empty initial environment, is not very useful.
+
+- As mentioned, `+`, `×`, and other arithmetic primitive operations follow JS coercion semantics. When given lists, `+` appends lists together when all the arguments are lists. Further, when given a mix of lists and strings, the list elements are converted to strings and then "joined" together with commas (test it for yourself in JS!). For other non-number arguments, arithmetic functions follow the JS semantics at `repljs.com`.
+
+In addition to the primitives from previous assignments (`+`, `×`, `~=), here are other primitives in the `INIT-ENV` initial environment, and the Racket function it’s associated with when it's not obvious: 
+- list functions and constants: `1st`, `2nd`, `rst`, `mt` (i.e., "empty"), `cns` (i.e., "cons"), `li` (i.e., "list")
+- comparison: `<=`, `<`, `>`, `>=`
+- boolean: `¬` (negation)
+- arithmetic: `abs`, `--` (i.e., "sub1"), `++` (i.e., ("add1")9), 
+
+#### Testing
+
+- A chk= primitive, mapped to [check-equal?](https://docs.racket-lang.org/rackunit/api.html#%28def._%28%28lib._rackunit%2Fmain..rkt%29._check-equal~3f%29%29) from `rackunit` is available. This allows you to write tests and examples for your functions. In addition there's `chk`, which is mapped to `check-true` and `chknot` which is analogous to `check-false`
+
