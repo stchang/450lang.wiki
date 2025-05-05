@@ -26,3 +26,16 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
   - `` (cons Expr List<Expr)``
     - a function call, where the function may either be a "built-in" Racket function, or a user-defined `lm` "lambda"
   - This used to be `Program` in previous assignments (but now `Program` includes "top-level" definitions)
+
+### Semantics
+
+When run, `450lang` programs produce `Result`s, many of which are Racket values
+
+- A **`Result`** is one of:
+  - (Racket) `Number`
+  - (Racket) `String`
+  - (Racket) `Boolean`
+  - (Racket) `List`
+  - NaN
+  - FnResult
+  - ErrorResult
