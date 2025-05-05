@@ -20,14 +20,22 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
       - Represents the empty list
   - ` Variable` (`Var`), which is a `Symbol`
   - `` `(bind [,Var ,Expr] ,Expr)``
+    - defines a variable that is visible in the second `Expr`
   - `` `(bind/rec [,Var ,Expr] ,Expr)``
+    - defines a recursive variable that is visible in both the first and second `Expr`s
   - `` `(lm ,List<Var> ,Expr)``
+    - a user-defined "lambda" function
   - `` `(iffy ,Expr ,Expr ,Expr)``
+    - conditional that follows JS "truthy" (and "falsy") semantics
   - `` `(∧ ,Expr ...)``
+    - short-circuiting logical "and" (so it can't be a function), analogous to Racket's `and`
+    - accepts any number of arguments
   - `` `(∨ ,Expr ...)``
+    - short-circuiting logical "or" (so it can't be a function), analogous to Racket's `or`
+    - accepts any number of arguments
   - `` (cons Expr List<Expr)``
     - a function call, where the function may either be a "built-in" Racket function, or a user-defined `lm` "lambda"
-  - This used to be `Program` in previous assignments (but now `Program` includes "top-level" definitions)
+  - This `Expression` is analogous to `Program` in previous assignments, when we did not have "top-level" definitions
 
 ### Semantics
 
