@@ -16,6 +16,8 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
     - `String`
     - `'TRUE!`
     - `'FALSE!`
+    - `mt`
+      - Represents the empty list
   - ` Variable`
   - `` `(bind [,Var ,Expr] ,Expr)``
   - `` `(bind/rec [,Var ,Expr] ,Expr)``
