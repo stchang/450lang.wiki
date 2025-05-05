@@ -8,7 +8,7 @@ Much of it is written in terms of Data Definitions. Some semantics will be descr
   - Represents what the programmer writes, which can be either an `Expression`, or a (variant of) `bind/rec` that associates a variable with an `Expression`. This top-level `bind/rec` does not have a "body"; instead the introduced variable has global scope analogous to Racket's `define`.
 - A `TopLevelForm` is either a:
   - `` `(bind/rec ,Var ,Expr)``
-  - ` Expr`
+  - ` Expression`
   - Represents code that can only written at the "top-level", i.e., it cannot be nested in other code.
 - An **`Expression`** (`Expr`) is one of:
   - ` Atom`, which is one of:
