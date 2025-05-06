@@ -12,7 +12,6 @@ The input syntax is s-expression data and is presented here as such, but the lan
   - `` `(bind/rec ,Var ,Expr)``
     - This top-level `bind/rec` does not have a "body"; instead the introduced variable has global scope analogous to Racket's `define`.
   - ` Expression`
-  - Represents code that can only written at the "top-level", i.e., it cannot be nested in other code.
 - An **`Expression`** (`Expr`) is one of:
   - ` Atom`, which is one of:
     - `Number`
