@@ -73,7 +73,7 @@ When run, `450lang` programs produce `Result`s, many of which are borrowed from 
     - `CIRCULAR-ERR`
       - A "circular" error occurs when using `bind/rec` incorrectly (e.g., without a base case).
 
-Note that an environment is a runtime data structure that contains in-scope bindings, but programmers do not have access to it. Formally:
+Note that an environment is a runtime data structure that contains in-scope bindings (though programmers do not have direct access to it). Formally:
 
 - An `Environment` (`Env`) is a `List<(list Var EnvVal)>`
 - An `EnvVal` is either:
