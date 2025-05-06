@@ -93,6 +93,7 @@ In addition to the primitives from previous assignments (`+`, `×`, `~=`), here 
 - list functions and constants: `1st`, `2nd`, `rst`, `mt` (i.e., "empty"), `cns` (i.e., "cons"), `li` (i.e., "list")
 - comparison: `<=`, `<`, `>`, `>=`
 - boolean: `¬` (negation)
+  - symbol is unicode "neg", written with `\neg` + `ctrl-\` in DrRacket
 - arithmetic: `abs`, `--` (i.e., "sub1"), `++` (i.e., ("add1")9), 
 
 #### Testing
