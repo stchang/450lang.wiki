@@ -94,7 +94,7 @@ In addition to the primitives from previous assignments (`+`, `×`, `~=`), here 
 - comparison: `<=`, `<`, `>`, `>=`
 - boolean: `¬` (negation)
   - symbol is unicode "neg", written with `\neg` + `ctrl-\` in DrRacket
-- arithmetic: `abs`, `--` (i.e., "sub1"), `++` (i.e., ("add1")9), 
+- arithmetic: `abs`, `--` (i.e., "sub1"), `++` (i.e., "add1")
 
 #### Testing
 
