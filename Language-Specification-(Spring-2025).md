@@ -32,9 +32,11 @@ The input syntax is s-expression data and is presented here as such, but the lan
   - `` `(∧ ,Expr ...)``
     - short-circuiting logical "and" (so it can't be a function), analogous to Racket's `and`
     - accepts any number of arguments
+    - symbol is unicode "wedge", written with `\wedge` + `ctrl-\` in DrRacket
   - `` `(∨ ,Expr ...)``
     - short-circuiting logical "or" (so it can't be a function), analogous to Racket's `or`
     - accepts any number of arguments
+    - symbol is unicode "vee", written with `\vee` + `ctrl-\` in DrRacket
   - `` (cons Expr List<Expr)``
     - a function call, where the function may either be a "built-in" Racket function, or a user-defined `lm` "lambda"
 
