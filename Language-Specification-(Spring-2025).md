@@ -7,9 +7,10 @@ Much of it is written in terms of Data Definitions, as in lectures and assignmen
 The input syntax is s-expression data and is presented here as such, but the language allows programmers to write code without the leading "quote".
 
 - A **`Program`** is a `List<TopLevelForm>`
-  - Represents what the programmer writes, which can be either an `Expression`, or a (variant of) `bind/rec` that associates a variable with an `Expression`. This top-level `bind/rec` does not have a "body"; instead the introduced variable has global scope analogous to Racket's `define`.
+  - Represents what the programmer writes, which can be either an `Expression`, or a (variant of) `bind/rec` that associates a variable with an `Expression`. 
 - A `TopLevelForm` is either a:
   - `` `(bind/rec ,Var ,Expr)``
+    - This top-level `bind/rec` does not have a "body"; instead the introduced variable has global scope analogous to Racket's `define`.
   - ` Expression`
   - Represents code that can only written at the "top-level", i.e., it cannot be nested in other code.
 - An **`Expression`** (`Expr`) is one of:
