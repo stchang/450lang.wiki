@@ -1,4 +1,4 @@
-This page contains the `#lang 450lang` [programming language specification](https://en.wikipedia.org/wiki/Programming_language_specification) for Spring 2025.
+This page contains the `#lang 450lang` [programming language specification](https://en.wikipedia.org/wiki/Programming_language_specification) for Spring 2026.
 
 Much of it is written in terms of Data Definitions, as in lectures and assignments. Some semantics will be described with the syntax when it is easier to do so.
 
