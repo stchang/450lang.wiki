@@ -90,12 +90,12 @@ A programming language with no "built in" functions, i.e., an empty initial envi
 - As mentioned, `+`, `*`, and other arithmetic primitive operations follow JS coercion semantics. When given lists, `+` appends lists together when all the arguments are lists. Further, when given a mix of lists and strings, the list elements are converted to strings and then "joined" together with commas (test it for yourself in JS!). For other non-number arguments, arithmetic functions follow the JS semantics at `repljs.com` and may produce `NaN`.
 
 In addition to the primitives from previous assignments (`+`, `*`, `===`), here are other primitives in the `INIT-ENV` initial environment (note that the added some most of the following primitives directly correspond to a Racket function and its behavior; unless otherwise indicated, they do not follow JS semantics; when it's not obvious, we indicate the Racket function it’s associated with):
-- list functions and constants: `1st`, `2nd`, `3rd`, `4th`, `rst`, `mt` (i.e., "empty"), `cns` (i.e., "cons"), `li` (i.e., "list")
+- list functions and constants: `1st`, `2nd`, `3rd`, `4th`, `rst`, `mt` (i.e., "empty"), `cns` (i.e., "cons"), `li` (i.e., "list"), `len` (i.e., "length")
 - comparison: `<=`, `<`, `>`, `>=`
 - boolean: `¬` (negation)
   - symbol is unicode "neg", written with `\neg` + `ctrl-\` in DrRacket
   - results in true for JS "falsy" values, and false otherwise
-- arithmetic: `abs`
+- arithmetic: `abs`, `+`, `-`, `*`
 - predicates: `cns?`, `li?`, `num?`, `str?`
 
 #### Testing
