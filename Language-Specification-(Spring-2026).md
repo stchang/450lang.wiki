@@ -29,6 +29,11 @@ The input syntax is s-expression data and is presented here as such, but the lan
     - a user-defined "lambda" function
   - `` `(iffy ,Expr ,Expr ,Expr)``
     - conditional that follows JS "truthy" (and "falsy") semantics
+  - `` `(cond [,Expr ,Expr] ...)``
+    - multi-branch conditional that follows JS "truthy" (and "falsy") semantics
+    - in each Expr pair, the first Expr is a test to run, and the second is a result to run only if the test comes up true
+    - evaluates tests top-to-bottom and stops at the first successful test
+    - accepts 'else as the test, and will always run its result if the cond gets to the 'else
   - `` `(∧ ,Expr ...)``
     - short-circuiting logical "and" (so it can't be a function), analogous to Racket's `and`
     - accepts any number of arguments
@@ -47,6 +52,7 @@ The `Expression` data definition is analogous to `Program` in previous assignmen
 `450lang` semantics borrows ideas from many other programming languages. 
 - "arithmetic" operations like "plus", "times", and others follows JS coercion semantics (according to `repljs.com`) and the behavior differs depending on the type(s) of the input(s). They may also produce `NaN` with some types of inputs.
 - The `iffy` conditional test follows JavaScript "truthy" and "falsy" semantics.
+- The `cond` conditional test follows same semantics, as well as racket rules for cond statements.
 - The `===` equality operator follows JS "strict" equality
 - `lm` behaves like Racket's `lambda`
 - `bind` behaves like (a singular version of) Racket's `let`
@@ -74,6 +80,8 @@ When run, `450lang` programs produce `Result`s, many of which are borrowed from 
       - An "arity" error should occur if attempting to call a function with the wrong number of arguments. Note that many functions in the initial environment are "variable arity", which means they accept any number of arguments, and thus should not generate this error. But user-defined `lm` functions must be given the exact number of requirement arguments when called.
     - `(circular-err Var)`
       - A "circular" error occurs when using `bind/rec` incorrectly (e.g., without a base case).
+    - `(failed-cond-err)`
+      - A "failed cond" error occurs when a cond statement has no true tests.
 
 Note that an environment is a runtime data structure that contains in-scope bindings (though programmers do not have direct access to it). Formally:
 
@@ -109,4 +117,5 @@ In addition to the primitives from previous assignments (`+`, `*`, `===`), here 
   - `not-fn-err?`
   - `arity-err?`
   - `circular-err?`
+  - `failed-cond-err?`
   - `NaN?`
